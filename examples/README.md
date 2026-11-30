@@ -1,37 +1,59 @@
 # Exemples
 
-Chaque fichier montre un seul sujet, avec du code court et lisible : exemple réalisé à l'iade de l'IA afin d'accelerer le processus : tous ont été verifiés par un humain. Pour le moindre soucis : me contacter via discord : levraiberet
-
-## Lancement
-
-1. Mettre un token discord (bot et non user)
-
-2. Lancer un exemple:
+Chaque fichier est un bot complet et autonome, centré sur un seul sujet.
 
 ```bash
-python examples/01_minimal.py
+pip install levraiberet-discord-interactions
+DISCORD_BOT_TOKEN=ton_token python examples/bases/01_bot_minimal.py
 ```
 
-## Liste des exemples
+Variable facultative : `DISCORD_GUILD_ID` (exemples qui la lisent) synchronise les commandes sur un seul serveur, ce qui est instantané pendant les tests.
 
-- `01_minimal.py`: bouton unique + reponse simple
-- `02_buttons_routing.py`: plusieurs boutons + routing par `custom_id`
-- `03_selects.py`: string select + user select
-- `04_modales_modernes.py`: modale moderne avec `Label` + radio/checkbox natifs
-- `07_modales_variantes.py`: plusieurs modales (text input, select, radio group, checkbox group, checkbox)
-- `08_modale_file_upload.py`: modale avec `FileUpload` (type 19)
-- `09_components_ops_pages.py`: update/remove/row_update en pratique avec toggle on/off + pages + versions container V2 + tests button-only + disable-all cible par message
-- `16_allowed_mentions_and_disable_timeout.py`: allowed mentions style Discord.js (`parse`) + disable auto d'un container via `message_id` apres X secondes
-- `17_fast_mode.py`: mode allege pour coder vite (quick container + quick button + routeur de boutons)
-- `05_containers_v2.py`: message en container V2
-- `06_signed_custom_ids.py`: `custom_id` signe avec validation
+> Chaque exemple remplace l'ensemble des commandes slash du bot au démarrage. Utilise un bot de test.
 
-## Parcours conseille
+## Bases
 
-1. `01_minimal.py`
-2. `03_selects.py`
-3. `04_modales_modernes.py`
-4. `07_modales_variantes.py`
-5. `08_modale_file_upload.py`
-6. `09_components_ops_pages.py`
-7. `05_containers_v2.py`
+| Fichier | Sujet |
+| --- | --- |
+| [01_bot_minimal.py](bases/01_bot_minimal.py) | Une commande, un bouton, une mise à jour |
+| [02_boutons.py](bases/02_boutons.py) | Styles, emojis, liens, données dans le `custom_id` |
+| [03_selects.py](bases/03_selects.py) | Selects texte, utilisateurs, rôles, salons et lecture des valeurs |
+| [04_messages.py](bases/04_messages.py) | Defer, followup, édition, salon, réponse, message privé |
+
+## Composants V2
+
+| Fichier | Sujet |
+| --- | --- |
+| [01_containers.py](composants_v2/01_containers.py) | Container, sections, miniature, séparateurs |
+| [02_medias_fichiers.py](composants_v2/02_medias_fichiers.py) | Galerie, spoiler, fichier joint |
+| [03_mise_a_jour.py](composants_v2/03_mise_a_jour.py) | `row_update`, `update_component`, `remove_component` |
+| [04_pagination.py](composants_v2/04_pagination.py) | Pagination sans état |
+| [05_expiration.py](composants_v2/05_expiration.py) | Désactivation automatique des boutons |
+
+## Modales
+
+| Fichier | Sujet |
+| --- | --- |
+| [01_modale_simple.py](modales/01_modale_simple.py) | `ModalBuilder` et routage de la soumission |
+| [02_tous_les_champs.py](modales/02_tous_les_champs.py) | Radio, cases à cocher, selects d'entités |
+| [03_envoi_fichiers.py](modales/03_envoi_fichiers.py) | FileUpload et republication dans une galerie |
+
+## Commandes slash
+
+| Fichier | Sujet |
+| --- | --- |
+| [01_bases.py](slash/01_bases.py) | Déclaration, réponse, éphémère |
+| [02_options.py](slash/02_options.py) | Choix, bornes, regex, objets résolus, pièces jointes |
+| [03_cooldowns_permissions.py](slash/03_cooldowns_permissions.py) | Cooldowns simples, partagés, dynamiques et permissions |
+| [04_groupes.py](slash/04_groupes.py) | Groupes et sous-groupes |
+| [05_autocompletion.py](slash/05_autocompletion.py) | Autocomplétion fixe et dynamique |
+| [06_installation_utilisateur.py](slash/06_installation_utilisateur.py) | Commandes utilisables partout |
+| [07_middlewares.py](slash/07_middlewares.py) | Journalisation, maintenance, anti-spam |
+
+## Avancé
+
+| Fichier | Sujet |
+| --- | --- |
+| [01_custom_id_signes.py](avance/01_custom_id_signes.py) | `custom_id` signés HMAC avec expiration |
+| [02_mentions.py](avance/02_mentions.py) | Mentions autorisées |
+| [03_mode_rapide.py](avance/03_mode_rapide.py) | Sondage complet en quelques lignes |
